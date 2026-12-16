@@ -1,0 +1,15 @@
+
+# Archivos generados por Maven
+/target/
+
+# Archivos de configuración de Eclipse
+.classpath
+.project
+.settings/
+
+# Archivos temporales y registros
+*.log
+
+# Archivos locales que pueden contener datos privados
+application-local.properties
+.env

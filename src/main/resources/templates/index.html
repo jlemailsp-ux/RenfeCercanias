@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cercanías | Tu viaje empieza aquí</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <header class="cabecera">
+        <div class="contenedor navegacion">
+            <a class="marca" th:href="@{/}" aria-label="Inicio">
+                <span class="marca-icono"><i class="fa-solid fa-train-subway"></i></span>
+                <span><strong>CERCANÍAS</strong><small>MUÉVETE A TU RITMO</small></span>
+            </a>
+            <nav class="menu">
+                <a href="#horarios">Horarios</a>
+                <a href="#ventajas">Viaja mejor</a>
+                <a href="#promocion">Promociones</a>
+            </nav>
+            <a class="boton boton-rojo boton-cabecera" href="#horarios">Ver trenes <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-fondo"></div>
+            <div class="contenedor hero-contenido">
+                <span class="etiqueta-hero"><i class="fa-solid fa-location-dot"></i> CERCA DE TI, CADA DÍA</span>
+                <h1>Tu ciudad.<br><span>Más cerca.</span></h1>
+                <p>Conectamos personas, destinos y momentos. Consulta los próximos servicios y prepara tu viaje.</p>
+                <a class="boton boton-blanco" href="#horarios">Consulta los horarios <i class="fa-solid fa-arrow-down"></i></a>
+            </div>
+            <div class="hero-pie"><span>VIAJAR ES LLEGAR MÁS LEJOS</span><span>01 / 03</span></div>
+        </section>
+
+        <section class="franja-info">
+            <div class="contenedor franja-grid">
+                <div><i class="fa-solid fa-clock"></i><span><strong>Tu tiempo importa</strong><small>Información clara para tu viaje</small></span></div>
+                <div><i class="fa-solid fa-leaf"></i><span><strong>Muévete sostenible</strong><small>Una forma más responsable de viajar</small></span></div>
+                <div><i class="fa-solid fa-route"></i><span><strong>Siempre conectados</strong><small>Acerca tu día a tu destino</small></span></div>
+            </div>
+        </section>
+
+        <section class="seccion horarios" id="horarios">
+            <div class="contenedor">
+                <div class="encabezado-seccion">
+                    <div>
+                        <span class="sobre-titulo">PLANIFICA TU TRAYECTO</span>
+                        <h2>Próximos trenes</h2>
+                        <p>Consulta algunos de los servicios disponibles.</p>
+                    </div>
+                    <span class="estado"><span class="punto"></span> Información de ejemplo</span>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>HORA DE SALIDA</th>
+                                <th>ORIGEN</th>
+                                <th>HORA DE LLEGADA</th>
+                                <th>DESTINO</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="tren : ${trenes}">
+                                <td class="hora" th:text="${tren.horaSalida}">08:15</td>
+                                <td><i class="fa-solid fa-circle-dot icono-estacion"></i><span th:text="${tren.origen}">Atocha</span></td>
+                                <td class="hora" th:text="${tren.horaLlegada}">08:32</td>
+                                <td><i class="fa-solid fa-location-dot icono-destino"></i><span th:text="${tren.destino}">Vallecas</span></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(trenes)}">
+                                <td colspan="4" class="sin-datos">No hay trenes disponibles en este momento.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="nota-tabla"><i class="fa-solid fa-circle-info"></i> Horarios ficticios incluidos únicamente con fines educativos. No corresponden a servicios oficiales.</p>
+            </div>
+        </section>
+
+        <section class="promo" id="promocion">
+            <div class="promo-imagen"></div>
+            <div class="promo-texto">
+                <span class="sobre-titulo claro">EL VIAJE TAMBIÉN ES EL CAMINO</span>
+                <h2>Hay muchos planes<br>esperando por ti.</h2>
+                <p>Descubre nuevos lugares, visita a los tuyos y disfruta de cada trayecto.</p>
+                <a href="#horarios" class="boton boton-blanco">Empieza tu viaje <i class="fa-solid fa-arrow-right"></i></a>
+                <small class="publicidad">ESPACIO PROMOCIONAL · CAMPAÑA DE EJEMPLO</small>
+            </div>
+        </section>
+
+        <section class="seccion ventajas" id="ventajas">
+            <div class="contenedor ventajas-grid">
+                <div>
+                    <span class="sobre-titulo">CADA DÍA, MÁS CERCA</span>
+                    <h2>Tu forma de<br>conectar con la ciudad.</h2>
+                    <p>Una red pensada para acompañarte en tus desplazamientos diarios. Sube, relájate y deja que el tren te acerque a tu próximo destino.</p>
+                </div>
+                <div class="ventaja-card">
+                    <i class="fa-solid fa-train"></i>
+                    <h3>Un viaje más sencillo</h3>
+                    <p>Consulta la información de salida y llegada de un vistazo.</p>
+                </div>
+                <div class="ventaja-card">
+                    <i class="fa-solid fa-city"></i>
+                    <h3>La ciudad a tu alcance</h3>
+                    <p>Conecta con tus lugares favoritos y aprovecha cada día.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie">
+        <div class="contenedor pie-superior">
+            <div class="pie-marca">
+                <a class="marca marca-pie" th:href="@{/}">
+                    <span class="marca-icono"><i class="fa-solid fa-train-subway"></i></span>
+                    <span><strong>CERCANÍAS</strong><small>MUÉVETE A TU RITMO</small></span>
+                </a>
+                <p>Conectando destinos y acercándote a lo que importa.</p>
+            </div>
+            <div class="pie-columna"><h4>Descubre</h4><a href="#horarios">Horarios</a><a href="#ventajas">Ventajas</a><a href="#promocion">Promociones</a></div>
+            <div class="pie-columna"><h4>Información</h4><a href="#!">Aviso legal</a><a href="#!">Privacidad</a><a href="#!">Contacto</a></div>
+            <div class="pie-columna redes"><h4>Síguenos</h4>
+                <div class="redes-iconos">
+                    <a href="https://www.instagram.com/" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.x.com/" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="https://www.youtube.com/" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="contenedor pie-inferior">
+            <span>© 2026 Cercanías · Proyecto académico de demostración.</span>
+            <span>Web no oficial · Marca y servicios representados con fines educativos.</span>
+        </div>
+    </footer>
+</body>
+</html>
