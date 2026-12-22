@@ -50,21 +50,25 @@ html { scroll-behavior: smooth; }
 body { margin: 0; font-family: 'Montserrat', Arial, sans-serif; color: var(--tinta); background: #fff; }
 a { text-decoration: none; color: inherit; }
 .contenedor { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
-/* 02. CABECERA: barra superior, marca y navegación */\n.cabecera { height: 82px; background: #fff; display: flex; align-items: center; position: relative; z-index: 5; box-shadow: 0 2px 18px #1111110a; }
+/* 02. CABECERA: barra superior, marca y navegación */
+.cabecera { height: 82px; background: #fff; display: flex; align-items: center; position: relative; z-index: 5; box-shadow: 0 2px 18px #1111110a; }
 .navegacion { display: flex; align-items: center; justify-content: space-between; }
-/* Logotipo: icono y texto de marca */\n.marca { display: inline-flex; align-items: center; gap: 11px; color: var(--tinta); }
+/* Logotipo: icono y texto de marca */
+.marca { display: inline-flex; align-items: center; gap: 11px; color: var(--tinta); }
 .marca-icono { width: 43px; height: 43px; border-radius: 12px; background: var(--rojo); color: white; display: grid; place-items: center; font-size: 21px; }
 .marca strong { display: block; font-size: 16px; letter-spacing: 1.4px; }
 .marca small { display: block; font-size: 8px; letter-spacing: 1.8px; color: #777; margin-top: 4px; }
 .menu { display: flex; gap: 34px; font-size: 12px; font-weight: 600; color: #515761; }
 .menu a:hover, .pie a:hover { color: var(--rojo); }
-/* 03. BOTONES: .boton es la clase base; las variantes se combinan */\n.boton { display: inline-flex; align-items: center; justify-content: center; gap: 13px; padding: 15px 22px; border-radius: 4px; font-size: 11px; font-weight: 700; transition: .2s; }
+/* 03. BOTONES: .boton es la clase base; las variantes se combinan */
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 13px; padding: 15px 22px; border-radius: 4px; font-size: 11px; font-weight: 700; transition: .2s; }
 .boton-rojo { background: var(--rojo); color: white; }
 .boton-rojo:hover { background: var(--rojo-oscuro); transform: translateY(-2px); }
 .boton-blanco { background: white; color: var(--tinta); }
 .boton-blanco:hover { background: #f0f0f0; transform: translateY(-2px); }
 .boton-cabecera { padding: 13px 17px; }
-/* 04. BANNER PRINCIPAL: imagen de fondo y texto destacado */\n.hero { min-height: 510px; position: relative; color: white; display: flex; align-items: center; overflow: hidden; background: #30343b; }
+/* 04. BANNER PRINCIPAL: imagen de fondo y texto destacado */
+.hero { min-height: 510px; position: relative; color: white; display: flex; align-items: center; overflow: hidden; background: #30343b; }
 .hero-fondo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(14,18,24,.88) 0%, rgba(14,18,24,.58) 48%, rgba(14,18,24,.12) 100%), url('https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=2000&q=85') center 53%/cover; transform: scale(1.01); }
 .hero-contenido { position: relative; padding: 75px 0 90px; }
 .etiqueta-hero, .sobre-titulo { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--rojo); }
@@ -73,7 +77,8 @@ a { text-decoration: none; color: inherit; }
 .hero h1 span { color: #ff454b; }
 .hero p { max-width: 470px; color: #e2e3e5; font-size: 14px; line-height: 1.9; margin: 0 0 27px; }
 .hero-pie { position: absolute; bottom: 23px; left: 50%; transform: translateX(-50%); width: min(1160px, calc(100% - 48px)); display: flex; justify-content: space-between; color: #ffffffa8; font-size: 9px; letter-spacing: 2px; }
-/* 05. FRANJA INFORMATIVA: tres ventajas en una fila */\n.franja-info { background: var(--rojo); color: white; }
+/* 05. FRANJA INFORMATIVA: tres ventajas en una fila */
+.franja-info { background: var(--rojo); color: white; }
 .franja-grid { display: grid; grid-template-columns: repeat(3, 1fr); padding: 23px 0; gap: 25px; }
 .franja-grid > div { display: flex; align-items: center; gap: 15px; border-right: 1px solid #ffffff45; }
 .franja-grid > div:last-child { border: 0; }
@@ -81,13 +86,15 @@ a { text-decoration: none; color: inherit; }
 .franja-grid strong, .franja-grid small { display: block; }
 .franja-grid strong { font-size: 12px; margin-bottom: 5px; }
 .franja-grid small { font-size: 10px; opacity: .8; }
-/* 06. SECCIONES: espaciado vertical común */\n.seccion { padding: 83px 0; }
+/* 06. SECCIONES: espaciado vertical común */
+.seccion { padding: 83px 0; }
 .encabezado-seccion { display: flex; justify-content: space-between; align-items: end; margin-bottom: 30px; }
 .encabezado-seccion h2, .ventajas h2 { font-size: 36px; letter-spacing: -1.5px; margin: 10px 0 8px; }
 .encabezado-seccion p { color: var(--gris); font-size: 12px; margin: 0; }
 .estado { color: #737b85; font-size: 10px; display: flex; align-items: center; gap: 8px; padding-bottom: 6px; }
 .punto { width: 7px; height: 7px; border-radius: 50%; background: #e3a52c; display: inline-block; }
-/* TABLA DE HORARIOS: el CSS da formato; Thymeleaf genera las filas */\n.tabla-contenedor { border: 1px solid #e8e9ec; border-radius: 8px; overflow-x: auto; box-shadow: 0 10px 30px #1b25300a; }
+/* TABLA DE HORARIOS: el CSS da formato; Thymeleaf genera las filas */
+.tabla-contenedor { border: 1px solid #e8e9ec; border-radius: 8px; overflow-x: auto; box-shadow: 0 10px 30px #1b25300a; }
 table { width: 100%; border-collapse: collapse; min-width: 620px; text-align: left; }
 thead { background: #f6f7f8; }
 th { color: #777e88; font-size: 9px; letter-spacing: 1px; font-weight: 700; padding: 19px 24px; }
@@ -99,20 +106,23 @@ tbody tr:hover { background: #fffafa; }
 .sin-datos { text-align: center; color: var(--gris); padding: 35px; }
 .nota-tabla { color: #8a9099; font-size: 10px; margin-top: 15px; }
 .nota-tabla i { margin-right: 5px; }
-/* 07. PUBLICIDAD: composición de imagen y texto en dos columnas */\n.promo { min-height: 360px; display: grid; grid-template-columns: 1fr 1fr; background: #20242b; color: white; }
+/* 07. PUBLICIDAD: composición de imagen y texto en dos columnas */
+.promo { min-height: 360px; display: grid; grid-template-columns: 1fr 1fr; background: #20242b; color: white; }
 .promo-imagen { background: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85') center/cover; min-height: 360px; }
 .promo-texto { padding: 55px clamp(30px, 7vw, 100px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .claro { color: #ff555b; }
 .promo h2 { font-size: clamp(30px, 3.6vw, 43px); letter-spacing: -1.5px; line-height: 1.15; margin: 15px 0; }
 .promo p { color: #c2c6cc; font-size: 12px; line-height: 1.8; max-width: 390px; margin: 0 0 22px; }
 .publicidad { color: #9298a1; font-size: 8px; letter-spacing: 1.4px; margin-top: 27px; }
-/* 08. VENTAJAS: rejilla con texto introductorio y tarjetas */\n.ventajas-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; align-items: center; }
+/* 08. VENTAJAS: rejilla con texto introductorio y tarjetas */
+.ventajas-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 30px; align-items: center; }
 .ventajas-grid > div:first-child p { color: var(--gris); font-size: 12px; line-height: 1.9; max-width: 390px; }
 .ventaja-card { padding: 28px 24px; border: 1px solid #e9eaed; border-radius: 7px; min-height: 190px; }
 .ventaja-card i { color: var(--rojo); font-size: 23px; }
 .ventaja-card h3 { font-size: 13px; margin: 18px 0 9px; }
 .ventaja-card p { color: var(--gris); font-size: 11px; line-height: 1.8; margin: 0; }
-/* 09. PIE DE PÁGINA: enlaces, marca, redes y aviso legal */\n.pie { background: #191c22; color: white; padding-top: 55px; }
+/* 09. PIE DE PÁGINA: enlaces, marca, redes y aviso legal */
+.pie { background: #191c22; color: white; padding-top: 55px; }
 .pie-superior { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 35px; padding-bottom: 45px; }
 .marca-pie { color: white; }
 .marca-pie small { color: #a4a8af; }
@@ -124,7 +134,9 @@ tbody tr:hover { background: #fffafa; }
 .redes-iconos a { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #454a53; border-radius: 50%; color: #e4e6e9; font-size: 12px; }
 .redes-iconos a:hover { background: var(--rojo); border-color: var(--rojo); color: white; }
 .pie-inferior { border-top: 1px solid #363a42; padding: 19px 0; display: flex; justify-content: space-between; gap: 20px; color: #858b95; font-size: 9px; }
-/* 10. DISEÑO RESPONSIVE: ajustes para móviles y tabletas */\n/* Se activa cuando la pantalla tiene 760px de ancho o menos. */\n@media (max-width: 760px) {
+/* 10. DISEÑO RESPONSIVE: ajustes para móviles y tabletas */
+/* Se activa cuando la pantalla tiene 760px de ancho o menos. */
+@media (max-width: 760px) {
     .contenedor { width: min(100% - 32px, 560px); }
     .cabecera { height: 70px; }
     .menu { display: none; }
